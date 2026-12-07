@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Sora", sans-serif;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Sora", sans-serif;
+}
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  background: #FFF3EA;
+  color: #56334A;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #FFF3EA;
+  overflow-x: hidden;
+}
+
+button, a {
+  cursor: pointer;
+}
+
+::selection {
+  background: #EC668F;
+  color: white;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.heading-font {
+  font-family: 'Bowlby One SC', sans-serif;
+}
+
+.pink-gradient {
+  background: linear-gradient(120deg, #EC668F, #F6A9B9);
+}
+
+.soft-gradient {
+  background: linear-gradient(135deg, #FFF3EA, #F8C8D8, #E8DDF5);
+}
+
+.pink-shadow {
+  box-shadow: 0 20px 50px rgba(194, 79, 119, 0.15);
+}
