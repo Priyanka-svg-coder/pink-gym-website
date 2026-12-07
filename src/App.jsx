@@ -10,6 +10,10 @@ import Trainers from "./sections/Trainers";
 import Membership from "./components/Membership";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Gallery from "./sections/Gallery";
+import Location from "./components/Location";
+import BMICalculator from "./components/BMICalculator";
+import MuscleExplorer from "./sections/MuscleExplorer";
 
 function App() {
   return (
@@ -22,6 +26,10 @@ function App() {
       <Trainers />
       <Membership />
       <FitnessWorld3D />
+      <Gallery />
+      <BMICalculator />
+      <MuscleExplorer />
+      <Location />
       <Contact />
       <Footer />
     </>
