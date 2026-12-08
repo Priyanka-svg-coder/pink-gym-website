@@ -1,6 +1,5 @@
-
-import { motion } from 'framer-motion'
-import Dumbbell3D from "../components/Dumbbell3D";
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight, PlayCircle, ShieldCheck,
   UserRound, Dumbbell, Heart
@@ -9,8 +8,8 @@ import {
 const features = [
   {
     icon: ShieldCheck,
-    title: 'Women Focused',
-    description: 'A safe and supportive space'
+    title: 'Women Only',
+    description: 'A safe, judgment-free space'
   },
   {
     icon: UserRound,
@@ -19,209 +18,227 @@ const features = [
   },
   {
     icon: Dumbbell,
-    title: 'Personalized Plans',
-    description: 'For your unique goals'
+    title: 'Personal Plans',
+    description: 'Built around your goals'
   },
   {
     icon: Heart,
-    title: 'Overall Wellness',
-    description: 'Stronger body, happier mind'
+    title: 'Open 24/7',
+    description: 'Train on your schedule'
   }
 ]
+
+const slides = [
+  {
+    src: '/pink-gym-hero-2.jpg',
+    alt: 'Woman training with a dumbbell at Pink Gym',
+    position: '55% 30%',
+  },
+  {
+    src: '/pink-gym-hero.jpg',
+    alt: 'Inside Pink Gym with fitness equipment',
+    position: '50% 40%',
+  },
+]
+
+const SLIDE_MS = 5000
 
 const container = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.14 }
+    transition: { staggerChildren: 0.12 }
   }
 }
 
 const item = {
-  hidden: { opacity: 0, y: 35 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: 'easeOut' }
+    transition: { duration: 0.6, ease: 'easeOut' }
   }
 }
 
 export default function Hero() {
+  const [current, setCurrent] = useState(0)
+
+  useEffect(() => {
+    const timer = setTimeout(
+      () => setCurrent((i) => (i + 1) % slides.length),
+      SLIDE_MS
+    )
+    return () => clearTimeout(timer)
+  }, [current])
+
   return (
-    <section id="home"
-      className="relative overflow-hidden bg-[#FFF0F6] pt-[78px]">
-
+    <section
+      id="home"
+      className="relative overflow-hidden bg-[var(--page-alt)] pt-[78px]"
+    >
       {/* Decorative background */}
-      <div className="absolute -left-32 top-40 w-80 h-80
-        bg-[#FFD3E6] rounded-full blur-3xl opacity-50" />
+      <div
+        className="pointer-events-none absolute -left-32 top-32 h-72 w-72
+        rounded-full bg-[var(--tint-strong)] opacity-50 blur-3xl"
+      />
 
-      <div className="relative max-w-[1600px] mx-auto
-        grid lg:grid-cols-[46%_54%] min-h-[650px]">
-
+      <div className="relative">
+      <div
+        className="relative z-10 mx-auto max-w-[1400px] px-5 pb-8 pt-8
+        sm:px-8 md:grid md:min-h-[520px] md:grid-cols-2 md:items-center
+        md:pb-20 md:pt-10 lg:min-h-[560px] lg:px-12"
+      >
         {/* LEFT CONTENT */}
         <motion.div
           variants={container}
           initial="hidden"
           animate="visible"
-          className="relative z-10 flex flex-col justify-center
-          px-6 sm:px-12 lg:pl-20 py-14 lg:py-16">
+          className="relative z-10 flex flex-col items-center text-center"
+        >
+          <motion.span
+            variants={item}
+            className="inline-flex items-center gap-2 rounded-full
+            bg-[var(--tint-strong)] px-4 py-2 text-xs font-bold text-[var(--eyebrow)]
+            sm:text-sm"
+          >
+            <Heart size={16} fill="currentColor" />
+            Women-Only Gym · Modinagar, UP
+          </motion.span>
 
-          <motion.div variants={item}>
-            <span className="inline-flex items-center gap-2
-              bg-[#F9CFE1] text-[#BA145A] rounded-full
-              px-5 py-3 text-sm font-bold">
-              <Heart size={18} fill="currentColor" />
-              Women's Fitness Studio
-            </span>
-          </motion.div>
-
-          <motion.h1 variants={item}
-            className="mt-7 text-[43px] sm:text-6xl
-            lg:text-[65px] xl:text-[76px]
-            leading-[1.06] tracking-[-2.8px]
-            font-black text-[#241522]">
-            Fitness, Strength &
-            <br />
-            Confidence for
-            <br />
-            <span className="relative inline-block text-[#D71967]">
-              Every Woman.
-              <span className="absolute -bottom-2 left-0
-                w-full h-[5px] bg-[#D71967]
-                rounded-full rotate-[-2deg]" />
+          <motion.h1
+            variants={item}
+            className="font-script mt-5 text-balance text-[36px] font-bold
+            leading-[1.12] tracking-[-0.5px] text-[var(--heading)]
+            sm:text-[50px] lg:text-[58px] xl:text-[66px]"
+          >
+            Fitness, Strength &amp; Confidence for{' '}
+            <span className="whitespace-nowrap italic text-[#EC4899]">
+              Every Woman
             </span>
           </motion.h1>
 
-          <motion.p variants={item}
-            className="mt-8 max-w-[520px] text-[#66525E]
-            text-base sm:text-lg leading-8">
-            Your fitness journey deserves the right space.
-            Build strength, improve your health and discover
-            a more confident version of yourself at Pink Gym.
+          <motion.p
+            variants={item}
+            className="mt-5 max-w-[480px] text-[15px] leading-7
+            text-[var(--body)] sm:text-base lg:text-lg"
+          >
+            Your fitness journey deserves the right space. Build strength,
+            boost your health and feel more confident at The Pink Gym.
           </motion.p>
 
-          <motion.div variants={item}
-            className="flex flex-wrap gap-4 mt-8">
-
-            <a href="#membership"
-              className="group flex items-center gap-3
-              bg-[#DF176D] text-white px-8 py-4
-              rounded-xl font-bold text-base
-              shadow-[0_10px_25px_rgba(223,23,109,0.25)]
-              hover:-translate-y-1 hover:shadow-xl
-              transition-all duration-300">
+          <motion.div
+            variants={item}
+            className="mt-7 flex flex-wrap justify-center gap-3"
+          >
+            <a
+              href="#membership"
+              className="group flex items-center gap-2 rounded-xl
+              bg-[#EC4899] px-6 py-3 text-sm font-bold text-white
+              shadow-[0_10px_25px_rgba(236,72,153,0.25)]
+              transition-all duration-300 hover:-translate-y-0.5
+              hover:bg-[#DB2777] sm:px-7 sm:py-3.5 sm:text-base"
+            >
               Join Now
-              <ArrowRight size={20}
-                className="group-hover:translate-x-1 transition" />
+              <ArrowRight
+                size={18}
+                className="transition group-hover:translate-x-1"
+              />
             </a>
 
-            <a href="#about"
-              className="flex items-center gap-2
-              border-2 border-[#E7A6C2] text-[#382332]
-              px-6 py-4 rounded-xl font-bold
-              hover:bg-white hover:border-[#D71967]
-              transition-all">
-              <PlayCircle size={22} className="text-[#D71967]" />
+            <a
+              href="#about"
+              className="flex items-center gap-2 rounded-xl border-2
+              border-[#F9A8D4] px-5 py-3 text-sm font-bold text-[var(--heading)]
+              transition-all hover:border-[#EC4899] hover:bg-white
+              sm:px-6 sm:py-3.5 sm:text-base"
+            >
+              <PlayCircle size={20} className="text-[#EC4899]" />
               Discover Pink Gym
             </a>
           </motion.div>
 
-          <motion.div variants={item}
-            className="mt-9 text-[#D71967] text-2xl
-            font-semibold italic"
-            style={{ fontFamily: 'cursive' }}>
+          <motion.p
+            variants={item}
+            className="font-script mt-6 text-lg font-semibold italic text-[#EC4899]
+            sm:text-xl"
+          >
             Stronger. Healthier. Happier. ♡
-          </motion.div>
+          </motion.p>
         </motion.div>
 
-        
-{/* RIGHT HERO IMAGE */}
-<div className="relative min-h-[480px] lg:min-h-[650px] w-full">
-
-  <motion.div
-    initial={{ opacity: 0, scale: 0.96 }}
-    animate={{ opacity: 1, scale: 1 }}
-    transition={{ duration: 1 }}
-    className="relative w-full h-[480px] lg:h-[650px]
-    overflow-hidden rounded-tl-[180px] lg:rounded-tl-[260px]
-    border-l-[9px] border-[#F5A2C4]"
-  >
-
-    <img
-      src="/pink-gym-hero.jpg"
-      alt="Pink Gym interior with fitness equipment and workout"
-      className="absolute inset-0 w-full h-full
-      object-cover object-center"
-      style={{
-        objectPosition: '50% 40%',
-      }}
-    />
-
-    {/* Light overlay only */}
-    <div className="absolute inset-0
-      bg-gradient-to-t from-[#341324]/20
-      via-transparent to-transparent pointer-events-none" />
-
-    {/* Floating card */}
-    <motion.div
-      animate={{ y: [0, -10, 0] }}
-      transition={{ duration: 3, repeat: Infinity }}
-      className="absolute bottom-8 left-7 z-10
-      bg-white/95 rounded-2xl p-4
-      shadow-2xl"
-    >
-      <div className="flex items-center gap-3">
-        <Dumbbell className="text-[#D71967]" size={30}/>
-        <div>
-          <h3 className="font-extrabold text-[#321D2A]">
-            PINK GYM
-          </h3>
-          <p className="text-xs text-gray-500">
-            Stronger Every Day
-          </p>
-        </div>
       </div>
-    </motion.div>
 
-  </motion.div>
-</div>
+        {/* RIGHT HERO IMAGE: full-bleed slideshow, faded only on the text side */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="hero-fade relative h-[320px] w-full sm:h-[400px]
+          md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2"
+        >
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={slides[current].src}
+              src={slides[current].src}
+              alt={slides[current].alt}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: 'easeInOut' }}
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: slides[current].position }}
+            />
+          </AnimatePresence>
 
+          {/* Slide dots (sit above the feature strip, which overlaps the photo) */}
+          <div className="absolute bottom-14 left-1/2 z-10 flex -translate-x-1/2 gap-2 md:bottom-16">
+            {slides.map((slide, i) => (
+              <button
+                key={slide.src}
+                type="button"
+                onClick={() => setCurrent(i)}
+                aria-label={`Show photo ${i + 1}`}
+                className={`h-2 rounded-full shadow transition-all duration-300 ${
+                  i === current ? 'w-6 bg-[#EC4899]' : 'w-2 bg-white/80 hover:bg-white'
+                }`}
+              />
+            ))}
+          </div>
+        </motion.div>
       </div>
 
       {/* FEATURE STRIP */}
-      <div className="max-w-[1380px] mx-auto px-5
-        relative z-20 lg:-mt-1 pb-12">
-
-        <div className="bg-white/95 backdrop-blur-xl
-          rounded-[28px] border border-white
-          shadow-[0_15px_50px_rgba(184,49,104,0.13)]
-          grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4
-          divide-y sm:divide-y-0 sm:divide-x
-          divide-[#F2D8E4]">
-
+      <div className="relative z-20 mx-auto -mt-10 max-w-[1300px] px-5 pb-10 sm:px-8 md:-mt-12">
+        <div
+          className="grid grid-cols-2 rounded-3xl border border-[var(--line)]
+          bg-[var(--overlay)] shadow-[0_15px_50px_rgba(236,72,153,0.13)]
+          backdrop-blur-xl lg:grid-cols-4"
+        >
           {features.map((feature, index) => {
             const Icon = feature.icon
 
             return (
               <motion.div
                 key={feature.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.12 }}
-                whileHover={{ y: -7, scale: 1.02 }}
-                className="p-7 text-center group cursor-default">
-
-                <Icon size={40}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className={`group p-4 text-center sm:p-6
+                  border-[var(--line)]
+                  ${index % 2 === 0 ? 'border-r' : ''}
+                  ${index < 2 ? 'border-b lg:border-b-0' : ''}
+                  ${index === 1 ? 'lg:border-r' : ''}`}
+              >
+                <Icon
                   strokeWidth={1.9}
-                  className="mx-auto text-[#D71967]
-                  group-hover:scale-110 transition-transform duration-300" />
-
-                <h3 className="mt-3 text-lg font-extrabold
-                  text-[#271824]">
+                  className="mx-auto h-7 w-7 text-[#EC4899]
+                  transition-transform duration-300 group-hover:scale-110
+                  sm:h-9 sm:w-9"
+                />
+                <h3 className="mt-2 text-sm font-extrabold text-[var(--heading)] sm:text-lg">
                   {feature.title}
                 </h3>
-
-                <p className="mt-1 text-sm text-[#806A76]">
+                <p className="mt-1 text-xs text-[var(--body)] sm:text-sm">
                   {feature.description}
                 </p>
               </motion.div>

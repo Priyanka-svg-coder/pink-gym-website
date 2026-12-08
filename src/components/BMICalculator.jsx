@@ -1,46 +1,48 @@
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Activity, Scale, Ruler, RotateCcw } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+
+// BMI scale shown under the result: 15 to 35 mapped onto the bar.
+const SCALE_MIN = 15;
+const SCALE_MAX = 35;
+const ranges = [
+  { label: "Under", from: 15, to: 18.5, color: "#7CC4F0" },
+  { label: "Healthy", from: 18.5, to: 25, color: "#5CC98A" },
+  { label: "Over", from: 25, to: 30, color: "#F5B451" },
+  { label: "Obese", from: 30, to: 35, color: "#EF6A6A" },
+];
+
+function getCategory(bmi) {
+  if (bmi < 18.5)
+    return { category: "Underweight", color: "#3B9AD6", message: "Focus on balanced nutrition and strength training." };
+  if (bmi < 25)
+    return { category: "Healthy range", color: "#2E9E5E", message: "Great! Keep building healthy habits and staying active." };
+  if (bmi < 30)
+    return { category: "Overweight", color: "#D98A12", message: "Regular activity and balanced nutrition can help." };
+  return { category: "Obesity range", color: "#D64545", message: "Consider talking to a healthcare professional about your goals." };
+}
+
+const inputClass =
+  "w-full rounded-xl border border-[var(--line)] bg-[var(--page-alt)] px-4 py-3 text-[var(--heading)] outline-none transition placeholder:text-[var(--placeholder)] focus:border-[#EC4899] focus:bg-[var(--card)] focus:ring-4 focus:ring-[#EC4899]/10";
 
 function BMICalculator() {
   const [height, setHeight] = useState("");
   const [weight, setWeight] = useState("");
   const [result, setResult] = useState(null);
 
-  const calculateBMI = () => {
+  const calculateBMI = (e) => {
+    e.preventDefault();
     const h = Number(height);
     const w = Number(weight);
 
     if (!h || !w || h < 50 || h > 250 || w < 10 || w > 350) {
-      setResult({ error: "Please enter valid height and weight." });
+      setResult({ error: "Please enter a valid height (50–250 cm) and weight (10–350 kg)." });
       return;
     }
 
-    const bmi = w / ((h / 100) * (h / 100));
-
-    let category = "";
-    let message = "";
-
-    if (bmi < 18.5) {
-      category = "Underweight";
-      message = "Focus on balanced nutrition and strength training.";
-    } else if (bmi < 25) {
-      category = "Healthy range";
-      message = "Keep building healthy habits and staying active!";
-    } else if (bmi < 30) {
-      category = "Overweight";
-      message = "Regular activity and balanced nutrition can help.";
-    } else {
-      category = "Obesity range";
-      message = "Consider discussing your fitness goals with a healthcare professional.";
-    }
-
-    setResult({
-      bmi: bmi.toFixed(1),
-      category,
-      message,
-    });
+    const bmi = w / (h / 100) ** 2;
+    setResult({ bmi: bmi.toFixed(1), ...getCategory(bmi) });
   };
 
   const resetCalculator = () => {
@@ -49,147 +51,142 @@ function BMICalculator() {
     setResult(null);
   };
 
+  const markerLeft = result?.bmi
+    ? Math.min(100, Math.max(0, ((result.bmi - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100))
+    : 0;
+
   return (
-    <section
-      id="bmi"
-      className="bg-[#F9DCE4] px-5 py-24 md:px-12 lg:px-20"
-    >
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+    <section id="bmi" className="bg-[var(--page)] py-16 sm:py-20">
+      <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
+        <SectionHeading
+          eyebrow="KNOW YOUR NUMBERS"
+          icon={Activity}
+          title="Understand Your Body"
+          accent="Better."
+          description="Calculate your Body Mass Index for a quick look at your weight category, a simple first step in your fitness journey."
+        />
 
         <motion.div
-          initial={{ opacity: 0, x: -25 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-[#D94F7B]">
-            KNOW YOUR NUMBERS
-          </p>
-
-          <h2 className="text-4xl font-extrabold leading-tight text-[#56334A] md:text-6xl">
-            Understand your
-            <br />
-            <span className="text-[#EC668F]">fitness better.</span>
-          </h2>
-
-          <p className="mt-6 max-w-lg leading-8 text-[#856B78]">
-            Calculate your Body Mass Index and get a simple overview
-            of your weight category. Every fitness journey starts
-            with understanding your body.
-          </p>
-
-          <div className="mt-9 flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#EC668F]">
-              <Activity size={24} />
-            </div>
-            <p className="text-sm font-semibold text-[#56334A]">
-              A simple starting point for your fitness journey.
-            </p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="rounded-[30px] bg-white p-7 shadow-[0_20px_60px_rgba(86,51,74,0.10)] md:p-10"
+          transition={{ duration: 0.5 }}
+          className="mx-auto mt-10 grid max-w-[900px] overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--card)] shadow-[0_15px_45px_rgba(236,72,153,0.10)] md:grid-cols-2"
         >
-          <h3 className="text-2xl font-extrabold text-[#56334A]">
-            BMI Calculator
-          </h3>
+          {/* Form */}
+          <form onSubmit={calculateBMI} className="p-6 sm:p-8">
+            <h3 className="text-xl font-extrabold text-[var(--heading)]">BMI Calculator</h3>
+            <p className="mt-1 text-sm text-[var(--muted)]">Enter your details below</p>
 
-          <p className="mt-2 text-sm text-[#A18A96]">
-            Enter your details below
-          </p>
-
-          <div className="mt-8 space-y-6">
-
-            <div>
-              <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#56334A]">
-                <Ruler size={17} className="text-[#EC668F]" />
-                Height (cm)
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+              <label className="block">
+                <span className="mb-1.5 flex items-center gap-2 text-sm font-bold text-[var(--heading)]">
+                  <Ruler size={16} className="text-[#EC4899]" /> Height (cm)
+                </span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min="50"
+                  max="250"
+                  value={height}
+                  onChange={(e) => setHeight(e.target.value)}
+                  placeholder="e.g. 160"
+                  className={inputClass}
+                />
               </label>
 
-              <input
-                type="number"
-                min="50"
-                max="250"
-                value={height}
-                onChange={(e) => setHeight(e.target.value)}
-                placeholder="e.g. 165"
-                className="w-full rounded-xl border border-[#F1DDE5] bg-[#FFF8F5] px-5 py-4 text-[#56334A] outline-none transition focus:border-[#EC668F]"
-              />
-            </div>
-
-            <div>
-              <label className="mb-2 flex items-center gap-2 text-sm font-bold text-[#56334A]">
-                <Scale size={17} className="text-[#EC668F]" />
-                Weight (kg)
+              <label className="block">
+                <span className="mb-1.5 flex items-center gap-2 text-sm font-bold text-[var(--heading)]">
+                  <Scale size={16} className="text-[#EC4899]" /> Weight (kg)
+                </span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min="10"
+                  max="350"
+                  value={weight}
+                  onChange={(e) => setWeight(e.target.value)}
+                  placeholder="e.g. 58"
+                  className={inputClass}
+                />
               </label>
-
-              <input
-                type="number"
-                min="10"
-                max="350"
-                value={weight}
-                onChange={(e) => setWeight(e.target.value)}
-                placeholder="e.g. 60"
-                className="w-full rounded-xl border border-[#F1DDE5] bg-[#FFF8F5] px-5 py-4 text-[#56334A] outline-none transition focus:border-[#EC668F]"
-              />
             </div>
 
             <button
-              onClick={calculateBMI}
-              className="w-full rounded-full bg-[#EC668F] py-4 font-bold text-white transition hover:bg-[#D94F7B]"
+              type="submit"
+              className="mt-6 w-full rounded-xl bg-[#EC4899] py-3.5 font-bold text-white shadow-[0_10px_25px_rgba(236,72,153,0.22)] transition-colors hover:bg-[#DB2777]"
             >
               Calculate My BMI
             </button>
 
-            {result && (
-              <div className="rounded-2xl bg-[#FFF3EA] p-6">
-                {result.error ? (
-                  <p className="font-semibold text-[#D94F7B]">
-                    {result.error}
-                  </p>
-                ) : (
-                  <>
-                    <p className="text-sm font-semibold text-[#856B78]">
-                      Your BMI
-                    </p>
+            <p className="mt-4 text-xs leading-5 text-[var(--muted)]">
+              BMI is a general screening measure, not a diagnosis. It does not
+              account for muscle mass, age or other health factors.
+            </p>
+          </form>
 
-                    <p className="mt-1 text-5xl font-extrabold text-[#56334A]">
-                      {result.bmi}
-                    </p>
-
-                    <p className="mt-3 font-bold text-[#D94F7B]">
-                      {result.category}
-                    </p>
-
-                    <p className="mt-2 text-sm leading-6 text-[#856B78]">
-                      {result.message}
-                    </p>
-                  </>
-                )}
-
-                <button
-                  onClick={resetCalculator}
-                  className="mt-5 flex items-center gap-2 text-sm font-bold text-[#56334A]"
-                >
-                  <RotateCcw size={15} />
-                  Reset calculator
-                </button>
+          {/* Result */}
+          <div className="flex flex-col justify-center bg-[var(--page-alt)] p-6 sm:p-8">
+            {!result && (
+              <div className="text-center">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--card)] text-[#EC4899] shadow-sm">
+                  <Activity size={26} />
+                </span>
+                <p className="mt-4 font-bold text-[var(--heading)]">Your result will appear here</p>
+                <p className="mt-1 text-sm text-[var(--muted)]">Fill in your height and weight to begin.</p>
               </div>
             )}
 
+            {result?.error && (
+              <p className="text-center font-semibold text-[var(--eyebrow)]">{result.error}</p>
+            )}
+
+            {result?.bmi && (
+              <div className="text-center">
+                <p className="text-sm font-semibold text-[var(--muted)]">Your BMI</p>
+                <p className="mt-1 text-5xl font-extrabold text-[var(--heading)]">{result.bmi}</p>
+                <p className="mt-2 font-bold" style={{ color: result.color }}>
+                  {result.category}
+                </p>
+
+                {/* Scale */}
+                <div className="relative mt-6">
+                  <div className="flex h-2.5 overflow-hidden rounded-full">
+                    {ranges.map((r) => (
+                      <div
+                        key={r.label}
+                        style={{ backgroundColor: r.color, width: `${((r.to - r.from) / (SCALE_MAX - SCALE_MIN)) * 100}%` }}
+                      />
+                    ))}
+                  </div>
+                  <span
+                    className="absolute -top-1.5 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-[var(--card)] bg-[var(--btn-dark)] shadow transition-all duration-500"
+                    style={{ left: `${markerLeft}%` }}
+                  />
+                  <div className="mt-2 flex text-[11px] font-semibold text-[var(--muted)]">
+                    {ranges.map((r) => (
+                      <span key={r.label} style={{ width: `${((r.to - r.from) / (SCALE_MAX - SCALE_MIN)) * 100}%` }}>
+                        {r.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-5 text-sm leading-6 text-[var(--body)]">{result.message}</p>
+              </div>
+            )}
+
+            {result && (
+              <button
+                type="button"
+                onClick={resetCalculator}
+                className="mx-auto mt-5 flex items-center gap-2 text-sm font-bold text-[var(--body)] hover:text-[#EC4899]"
+              >
+                <RotateCcw size={15} /> Reset
+              </button>
+            )}
           </div>
-
-          <p className="mt-6 text-xs leading-5 text-[#A18A96]">
-            BMI is a general screening measure, not a diagnosis. It does
-            not account for muscle mass, age or individual health factors.
-          </p>
         </motion.div>
-
       </div>
     </section>
   );

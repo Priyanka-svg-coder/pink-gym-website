@@ -1,146 +1,138 @@
-
+import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  MapPin,
-  Phone,
-  Clock3,
-} from "lucide-react";
+import { Phone, Clock3, MessageCircle } from "lucide-react";
+import { InstagramIcon, WhatsAppIcon } from "./icons";
+import SectionHeading from "./SectionHeading";
+import { site, whatsappLink } from "../siteConfig";
 
+const goals = ["Weight loss", "Strength", "Yoga & flexibility", "General fitness"];
+
+const inputClass =
+  "w-full rounded-xl border border-[var(--line)] bg-[var(--page-alt)] px-4 py-3 text-sm text-[var(--heading)] outline-none transition placeholder:text-[var(--placeholder)] focus:border-[#EC4899] focus:bg-[var(--card)] focus:ring-4 focus:ring-[#EC4899]/10";
+
+// Enquiry form that opens WhatsApp with the details filled in.
 export default function Contact() {
+  const [form, setForm] = useState({ name: "", phone: "", goal: goals[0] });
+
+  const update = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
+  const submit = (e) => {
+    e.preventDefault();
+    const message = `Hi Pink Gym! I'm ${form.name}. I'm interested in ${form.goal.toLowerCase()}. Please call me on ${form.phone}.`;
+    window.open(whatsappLink(message), "_blank", "noopener");
+  };
+
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden bg-[#FFF4E9] px-5 py-24 text-[#29221F] md:px-12 lg:px-20"
-    >
-      <div className="mx-auto max-w-7xl">
+    <section id="contact" className="bg-[var(--page)] py-16 sm:py-20">
+      <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
+        <SectionHeading
+          eyebrow="YOUR NEXT CHAPTER"
+          icon={MessageCircle}
+          title="Ready to Feel"
+          accent="Stronger?"
+          description="Tell us a little about you and we'll get back to you on WhatsApp. Let's build a stronger you, together."
+        />
 
-        {/* Top Label */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-14"
-        >
-          <span className="inline-block rounded-full border border-[#D9435B]/30 px-4 py-2 text-xs font-bold tracking-[0.2em] text-[#D9435B]">
-            YOUR NEXT CHAPTER STARTS HERE
-          </span>
-        </motion.div>
+        <div className="mt-10 grid gap-5 md:grid-cols-[1.2fr_0.8fr]">
+          <motion.form
+            onSubmit={submit}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 shadow-[0_15px_45px_rgba(236,72,153,0.10)] sm:p-8"
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-bold text-[var(--heading)]">Your name</span>
+                <input required value={form.name} onChange={update("name")} placeholder="e.g. Priya" className={inputClass} />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-bold text-[var(--heading)]">Phone number</span>
+                <input
+                  required
+                  type="tel"
+                  inputMode="tel"
+                  pattern="[0-9+\s-]{10,15}"
+                  value={form.phone}
+                  onChange={update("phone")}
+                  placeholder="e.g. 98765 43210"
+                  className={inputClass}
+                />
+              </label>
+            </div>
 
-        {/* Main Content */}
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
+            <fieldset className="mt-5">
+              <legend className="mb-2 text-sm font-bold text-[var(--heading)]">Your goal</legend>
+              <div className="flex flex-wrap gap-2">
+                {goals.map((goal) => (
+                  <button
+                    key={goal}
+                    type="button"
+                    onClick={() => setForm({ ...form, goal })}
+                    aria-pressed={form.goal === goal}
+                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                      form.goal === goal
+                        ? "bg-[#EC4899] text-white"
+                        : "border border-[var(--line)] bg-[var(--page-alt)] text-[var(--body)] hover:border-[#EC4899]/60 hover:text-[var(--heading)]"
+                    }`}
+                  >
+                    {goal}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <button
+              type="submit"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EC4899] py-3.5 font-bold text-white shadow-[0_10px_25px_rgba(236,72,153,0.22)] transition-colors hover:bg-[#DB2777]"
+            >
+              <WhatsAppIcon size={19} /> Send on WhatsApp
+            </button>
+          </motion.form>
 
           <motion.div
-            initial={{ opacity: 0, x: -35 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex flex-col gap-4 rounded-3xl bg-gradient-to-br from-[#EC4899] to-[#DB2777] p-6 text-white sm:p-8"
           >
-            <h2 className="text-6xl font-black leading-[0.95] tracking-tight md:text-8xl">
-              READY TO
-              <br />
-              FEEL
-              <br />
-              <span className="text-[#D9435B]">STRONGER?</span>
-            </h2>
-
-            <p className="mt-8 max-w-lg text-sm leading-7 text-[#76645E]">
-              Your fitness journey deserves a beginning.
-              Come meet us, explore our space and let's
-              build a stronger version of you together.
+            <p className="font-script text-3xl font-bold">You got this.</p>
+            <p className="text-sm leading-6 text-white/80">
+              Prefer to talk? Reach us directly, we&apos;d love to hear from you.
             </p>
 
-            <motion.a
-              href="https://wa.me/911234567890"
+            <a href={site.phoneLink} className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 transition-colors hover:bg-white/20">
+              <Phone size={20} />
+              <span>
+                <span className="block text-xs text-white/70">Call us</span>
+                <span className="font-bold">{site.phoneDisplay}</span>
+              </span>
+            </a>
+
+            <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-4">
+              <Clock3 size={20} className="shrink-0" />
+              <span className="text-sm">
+                {site.hours.map((h) => (
+                  <span key={h.days} className="block">
+                    <span className="text-white/70">{h.days}:</span> <span className="font-bold">{h.time}</span>
+                  </span>
+                ))}
+              </span>
+            </div>
+
+            <a
+              href={site.instagram}
               target="_blank"
               rel="noreferrer"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="mt-9 inline-flex items-center gap-5 rounded-full bg-[#D9435B] px-8 py-5 text-sm font-black text-white transition-colors hover:bg-[#B92F49]"
+              className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 transition-colors hover:bg-white/20"
             >
-              LET'S GET STARTED
-              <ArrowUpRight size={20} />
-            </motion.a>
-          </motion.div>
-
-          {/* Decorative Pink Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-[35px] bg-[#FADCE5] p-8"
-          >
-            <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full border border-[#D9435B]/20" />
-            <div className="absolute -bottom-20 -left-12 h-64 w-64 rounded-full border border-[#D9435B]/20" />
-
-            <div className="relative text-center">
-              <span className="text-7xl font-black italic tracking-tighter text-[#D9435B] md:text-8xl">
-                YOU
-              </span>
-              <p className="mt-2 text-xl font-bold tracking-[0.3em] text-[#29221F]">
-                GOT THIS.
-              </p>
-              <div className="mx-auto mt-6 h-1 w-16 rounded-full bg-[#D9435B]" />
-            </div>
-          </motion.div>
-
-        </div>
-
-        {/* Contact Details */}
-        <div className="mt-24 grid gap-10 border-t border-[#D9435B]/20 pt-12 sm:grid-cols-2 lg:grid-cols-4">
-
-          <div>
-            <MapPin className="mb-5 text-[#D9435B]" size={24} />
-            <h3 className="mb-2 font-bold">FIND US</h3>
-            <p className="text-sm leading-6 text-[#76645E]">
-              Add your gym address here
-            </p>
-          </div>
-
-          <div>
-            <Phone className="mb-5 text-[#D9435B]" size={24} />
-            <h3 className="mb-2 font-bold">CALL US</h3>
-            <p className="text-sm text-[#76645E]">
-              +91 XXXXX XXXXX
-            </p>
-          </div>
-
-          <div>
-            <Clock3 className="mb-5 text-[#D9435B]" size={24} />
-            <h3 className="mb-2 font-bold">OPENING HOURS</h3>
-            <p className="text-sm leading-6 text-[#76645E]">
-              Monday – Saturday
-              <br />
-              6:00 AM – 10:00 PM
-            </p>
-          </div>
-
-          <div>
-            <div className="mb-5 flex h-6 w-6 items-center justify-center rounded-full bg-[#D9435B] text-xs font-bold text-white">
-              @
-            </div>
-            <h3 className="mb-2 font-bold">FOLLOW ALONG</h3>
-            <a
-              href="#"
-              className="text-sm text-[#76645E] transition-colors hover:text-[#D9435B]"
-            >
-              Follow us on Instagram
+              <InstagramIcon size={20} />
+              <span className="font-bold">Follow us on Instagram</span>
             </a>
-          </div>
-
+          </motion.div>
         </div>
-
-        {/* Bottom Message */}
-        <div className="mt-20 flex flex-col justify-between gap-4 border-t border-[#D9435B]/20 pt-7 sm:flex-row sm:items-center">
-          <p className="text-xs font-bold tracking-widest text-[#87756E]">
-            STRONGER EVERY DAY. TOGETHER.
-          </p>
-          <p className="text-xs text-[#87756E]">
-            MADE FOR THE WOMEN WHO SHOW UP.
-          </p>
-        </div>
-
       </div>
     </section>
   );
