@@ -24,7 +24,7 @@ const galleryImages = [
   {
     category: "Our space",
     title: "Made for women",
-    image: "/pink-gym-hero.jpg",
+    image: "/image.png",
     size: "col-span-2 md:col-span-12",
   },
 ];
